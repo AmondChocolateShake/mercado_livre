@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS items (
     site_id             varchar(20)     NOT NULL,
     seller_id           BIGINT          NOT NULL,
     title               VARCHAR(255)    NOT NULL,
+    description         TEXT            NULL,
     price               DECIMAL(15, 2)  NOT NULL,
     currency_id         VARCHAR(3)      NOT NULL,
     available_quantity  INT             NOT NULL,

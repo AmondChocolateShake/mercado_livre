@@ -38,7 +38,7 @@ type CreateInput struct {
 	Title             string
 	Price             decimal.Decimal
 	AvailableQuantity int
-	Condition         string
+	ItemCondition     string
 	BuyingMode        string
 }
 
@@ -68,7 +68,7 @@ func (s *Service) Create(ctx context.Context, in CreateInput) (*Item, error) {
 	if in.AvailableQuantity <= 0 {
 		return nil, ErrInvalidQuantity
 	}
-	if in.Condition != ConditionNew && in.Condition != ConditionUsed {
+	if in.ItemCondition != ConditionNew && in.ItemCondition != ConditionUsed {
 		return nil, ErrInvalidCondition
 	}
 	if in.BuyingMode != BuyingModeAuction && in.BuyingMode != BuyingModeBuyItNow {
@@ -86,7 +86,7 @@ func (s *Service) Create(ctx context.Context, in CreateInput) (*Item, error) {
 		CurrencyID:        DefaultCurrencyID,
 		AvailableQuantity: in.AvailableQuantity,
 		BuyingMode:        in.BuyingMode,
-		Condition:         in.Condition,
+		ItemCondition:     in.ItemCondition,
 		Status:            StatusActive,
 	}
 	if err := s.repo.Insert(ctx, it); err != nil {

@@ -34,7 +34,7 @@ type Item struct {
 	AvailableQuantity int             `json:"available_quantity"`
 	SoldQuantity      int             `json:"sold_quantity"`
 	BuyingMode        string          `json:"buying_mode"`
-	Condition         string          `json:"condition"`
+	ItemCondition     string          `json:"item_condition"`
 	Status            string          `json:"status"`
 	CreatedAt         time.Time       `json:"created_at"`
 	UpdatedAt         time.Time       `json:"updated_at"`

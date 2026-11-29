@@ -31,7 +31,7 @@ func (r *Repository) Insert(ctx context.Context, it *Item) error {
 			available_quantity, sold_quantity, buying_mode, item_condition, status)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		it.SiteID, it.SellerID, it.Title, it.Price, it.CurrencyID,
-		it.AvailableQuantity, it.SoldQuantity, it.BuyingMode, it.Condition, it.Status,
+		it.AvailableQuantity, it.SoldQuantity, it.BuyingMode, it.ItemCondition, it.Status,
 	)
 	if err != nil {
 		if database.IsForeignKeyViolation(err) {
@@ -134,7 +134,7 @@ var likeEscaper = strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`)
 func scanTargets(it *Item) []any {
 	return []any{
 		&it.ID, &it.SiteID, &it.SellerID, &it.Title, &it.Price, &it.CurrencyID,
-		&it.AvailableQuantity, &it.SoldQuantity, &it.BuyingMode, &it.Condition, &it.Status,
+		&it.AvailableQuantity, &it.SoldQuantity, &it.BuyingMode, &it.ItemCondition, &it.Status,
 		&it.CreatedAt, &it.UpdatedAt, &it.DeletedAt,
 	}
 }

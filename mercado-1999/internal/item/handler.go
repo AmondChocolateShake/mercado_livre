@@ -55,7 +55,7 @@ type createRequest struct {
 	Title             string          `json:"title"`
 	Price             decimal.Decimal `json:"price"`
 	AvailableQuantity int             `json:"available_quantity"`
-	Condition         string          `json:"condition"`
+	ItemCondition     string          `json:"item_condition"`
 	BuyingMode        string          `json:"buying_mode"`
 }
 
@@ -78,7 +78,7 @@ func (h *Handler) create(c *gin.Context) {
 		Title:             req.Title,
 		Price:             req.Price,
 		AvailableQuantity: req.AvailableQuantity,
-		Condition:         req.Condition,
+		ItemCondition:     req.ItemCondition,
 		BuyingMode:        req.BuyingMode,
 	})
 	if err != nil {
